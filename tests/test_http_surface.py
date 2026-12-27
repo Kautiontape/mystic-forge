@@ -78,7 +78,7 @@ def test_share_page_readonly_no_passphrase_leak(db_path):
     assert 'id="recoverBtn"' not in r.text   # no recovery button on share page
 
 
-def test_page_has_sparkline_and_themes(db_path):
+def test_page_has_sparkline_and_themes(db_path, pinned_today):
     db = watchlist_db.connect(db_path)
     list_id, pp, _ = watchlist_db.create_list(db)
     watchlist_db.add_card(db, list_id, "Sol Ring")
@@ -1467,7 +1467,7 @@ def test_low_rule_lights_the_card_on_a_new_low(db_path):
     assert "<b>1</b><span>buy windows</span>" in page
 
 
-def test_api_card_serves_one_market_for_the_modal(db_path):
+def test_api_card_serves_one_market_for_the_modal(db_path, pinned_today):
     _, pp, sc, seq = _market_fixture(db_path)
     with client() as c:
         r = c.get(f"/api/card/{sc}/{seq}?shop=cardmarket")     # share pages too
