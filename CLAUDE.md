@@ -103,5 +103,5 @@ Every source follows the same three-layer shape, so match it when adding tools:
 ## Notes
 
 - The `README.md` tool tables are not exhaustive. `server.py` is the source of truth for the current tool set; `landing/mtg/index.html` in the parent repo is the source of truth for what is advertised, and CI keeps the two in sync.
-- Requires Python 3.14 (per Dockerfile) but only uses stdlib + `httpx`, `pydantic`, and `mcp[cli]`.
+- Requires Python 3.15 (per Dockerfile) but only uses stdlib + `httpx`, `pydantic`, and `mcp[cli]`.
 - The Dockerfile copies `VERSION`, `server.py`, and the `mystic_forge/` package. Anything inside the package — including `mystic_forge/data/` assets — ships automatically; a new file **outside** the package must be added to the `COPY` line or it silently will not exist in the image.

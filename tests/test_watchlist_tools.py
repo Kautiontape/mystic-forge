@@ -291,7 +291,7 @@ async def test_clone_via_share_code_is_fork(db_path, a_list, fake_scryfall):
     db.close()
 
 
-async def test_price_history_series(db_path, a_list, fake_scryfall):
+async def test_price_history_series(db_path, a_list, fake_scryfall, pinned_today):
     list_id, pp, _ = a_list
     await server.watchlist_add(server.WatchlistAddInput(name="Sol Ring",
                                                         passphrase=pp))
@@ -361,7 +361,7 @@ async def test_remove_specific_printing(db_path, a_list,
     assert len(remaining) == 1 and remaining[0]["set_code"] == "C21"
 
 
-async def test_price_history_pinned_printing(db_path, a_list, fake_scryfall):
+async def test_price_history_pinned_printing(db_path, a_list, fake_scryfall, pinned_today):
     db = watchlist_db.connect(db_path)
     db.executemany(
         "INSERT INTO card_uuids (card_name, uuid, set_code, collector_number)"

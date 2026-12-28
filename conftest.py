@@ -1,3 +1,4 @@
+import datetime
 import os
 import sys
 
@@ -27,3 +28,16 @@ def db(db_path):
     conn = watchlist_db.connect(db_path)
     yield conn
     conn.close()
+
+
+class _FixtureToday(datetime.date):
+    @classmethod
+    def today(cls):
+        return cls(2026, 9, 15)
+
+
+@pytest.fixture
+def pinned_today(monkeypatch):
+    """For tests that chart fixed-date prices: price_series only looks back 90
+    days from today, so without this they start failing 90 days on."""
+    monkeypatch.setattr("mystic_forge.watchlist.db._date", _FixtureToday)
